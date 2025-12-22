@@ -22,21 +22,10 @@ def rotate(image, angle):
 
 
 def zoom(image, factor):
-    """Scale image by factor with size limits to prevent memory issues."""
+    """Scale image by factor."""
     h, w = image.shape[:2]
-    new_h, new_w = int(h * factor), int(w * factor)
-    
-    # Limit maximum dimensions to prevent memory issues
-    max_dim = 4000
-    if new_w > max_dim or new_h > max_dim:
-        scale = max_dim / max(new_w, new_h)
-        new_w = int(new_w * scale)
-        new_h = int(new_h * scale)
-    
-    # Ensure minimum size of 1x1
-    new_w = max(1, new_w)
-    new_h = max(1, new_h)
-    
+    new_h = max(1, int(h * factor))
+    new_w = max(1, int(w * factor))
     return cv2.resize(image, (new_w, new_h), interpolation=cv2.INTER_LINEAR)
 
 
