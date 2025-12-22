@@ -506,4 +506,4 @@ class MainWindow(QMainWindow, Handlers):
         layout.addWidget(g1)
         
         layout.addStretch()
-        self.tabs.addTab(tab, "Advanced")
+        self.tabs.addTab(tab, "Compress")
