@@ -363,10 +363,8 @@ class MainWindow(QMainWindow, Handlers):
         l = QVBoxLayout(g)
         
         for name, tooltip, func in [
-            ("Erosion", "Shrink bright regions (uses min)", self.do_erode),
-            ("Dilation", "Expand bright regions (uses max)", self.do_dilate),
-            ("Min Filter", "Replace each pixel with minimum neighbor", self.do_min),
-            ("Max Filter", "Replace each pixel with maximum neighbor", self.do_max),
+            ("Erosion (Min)", "Shrink bright regions using minimum filter", self.do_erode),
+            ("Dilation (Max)", "Expand bright regions using maximum filter", self.do_dilate),
         ]:
             btn = ModernButton(name, tooltip)
             btn.clicked.connect(func)
