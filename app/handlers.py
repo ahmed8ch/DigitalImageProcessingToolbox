@@ -333,14 +333,25 @@ class Handlers:
         if not self._check(): return
         self._save()
         quality = self.quality_slider.value()
+        
+        # Calculate original size
+        orig_size = self.current_image.size
+        
         self.current_image = compression.dct_compress(self.current_image, quality)
         self._update_viewers(keep_original=True)
+        
+        # Show compression info
+        info = f"DCT Compression (Quality: {quality}%)\n\nOriginal pixels: {orig_size}\nQuality factor applied to quantization matrix."
+        self.compression_info.setText(info)
         self.status(f"DCT Quality {quality}%")
     
     def do_huffman(self):
         if not self._check(): return
         stats = compression.huffman_stats(self.current_image)
+        
+        # Show in both text area and a message box
         self.compression_info.setText(stats)
+        QMessageBox.information(self, "Huffman Compression Statistics", stats)
         self.status("Huffman Stats")
     
     # =========================================================================

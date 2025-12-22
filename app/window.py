@@ -499,8 +499,8 @@ class MainWindow(QMainWindow, Handlers):
         
         self.compression_info = QTextEdit()
         self.compression_info.setReadOnly(True)
-        self.compression_info.setMaximumHeight(60)
-        self.compression_info.setPlaceholderText("Compression stats...")
+        self.compression_info.setMaximumHeight(100)
+        self.compression_info.setPlaceholderText("Compression stats will appear here...")
         l1.addWidget(self.compression_info)
         
         layout.addWidget(g1)
