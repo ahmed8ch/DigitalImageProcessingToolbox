@@ -2,7 +2,7 @@
 Digital Image Processing Toolbox v3
 ====================================
 Entry point for the application.
-By Ahmed Hesham
+By Ahmed Hesham Lotfy
 """
 
 import sys

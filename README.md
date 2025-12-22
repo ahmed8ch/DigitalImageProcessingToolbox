@@ -1,6 +1,8 @@
 # Digital Image Processing Toolbox
 
-A professional image processing application built with Python, PySide6, and OpenCV.
+An image processing application built with Python, PySide6, and OpenCV.
+
+**Author:** Ahmed Hesham Lotfy
 
 ## Features
 
