@@ -4,24 +4,26 @@ An image processing application built with Python, PySide6, and OpenCV.
 
 ## Features
 
-- **10 organized tabs** with 35+ image processing functions
+- **10 organized tabs** with 34 image processing functions
 - **Clean, modular code structure** - separated UI, handlers, and processing
+- **Tooltips on all buttons** - hover for function descriptions
 - **Light theme** that works with Windows dark mode
+- **Fusion style** for consistent cross-platform appearance
 
 ### Tabs & Functions
 
-| Tab        | Functions                                            |
-| ---------- | ---------------------------------------------------- |
-| Basic      | Grayscale, Image Info                                |
-| Histogram  | Show Histogram, Equalize                             |
-| Transform  | Translate, Rotate, Zoom, Flip H/V, Skew              |
-| Intensity  | Negative, Log, Gamma, Bit-plane, Gray Level Slice    |
-| Filters    | Gaussian, Average, Median, Pyramidal, Circular, Cone |
-| Morphology | Erosion, Dilation, Min Filter, Max Filter            |
-| Edges      | Laplacian, Sobel                                     |
-| Segment    | Threshold, LoG Segmentation                          |
-| Frequency  | DFT Spectrum, Low-pass, High-pass                    |
-| Advanced   | DCT Compression, Huffman Stats                       |
+| Tab        | Functions                                                     |
+| ---------- | ------------------------------------------------------------- |
+| Basic      | Grayscale, Image Info                                         |
+| Histogram  | Show Histogram, Equalize                                      |
+| Transform  | Translate, Rotate, Zoom, Flip H/V, Skew                       |
+| Intensity  | Negative, Log, Gamma, Bit-plane, Gray Level Slice             |
+| Filters    | Gaussian, Average, Median, Sharpen, Pyramidal, Circular, Cone |
+| Morphology | Erosion (Min), Dilation (Max)                                 |
+| Edges      | Laplacian, Sobel                                              |
+| Segment    | Threshold, LoG Segmentation                                   |
+| Frequency  | DFT Spectrum, Low-pass, High-pass                             |
+| Compress   | DCT Compression, Huffman Stats                                |
 
 ## Installation
 
