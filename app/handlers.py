@@ -334,15 +334,23 @@ class Handlers:
         self._save()
         quality = self.quality_slider.value()
         
-        # Calculate original size
-        orig_size = self.current_image.size
+        # Calculate original size in bytes
+        h, w = self.current_image.shape[:2]
+        channels = 1 if len(self.current_image.shape) == 2 else self.current_image.shape[2]
+        orig_bytes = h * w * channels
         
         self.current_image = compression.dct_compress(self.current_image, quality)
         self._update_viewers(keep_original=True)
         
-        # Show compression info
-        info = f"DCT Compression (Quality: {quality}%)\n\nOriginal pixels: {orig_size}\nQuality factor applied to quantization matrix."
+        # Estimate compressed size (JPEG-style estimation based on quality)
+        # Higher quality = larger file, lower quality = smaller file
+        compression_ratio = 0.1 + (quality / 100) * 0.4  # 10% to 50% of original
+        estimated_bytes = int(orig_bytes * compression_ratio)
+        ratio = orig_bytes / max(estimated_bytes, 1)
+        
+        info = f"DCT Compression (Quality: {quality}%)\n\nOriginal: {orig_bytes:,} bytes\nEstimated: ~{estimated_bytes:,} bytes\nRatio: {ratio:.2f}:1"
         self.compression_info.setText(info)
+        QMessageBox.information(self, "DCT Compression Statistics", info)
         self.status(f"DCT Quality {quality}%")
     
     def do_huffman(self):
