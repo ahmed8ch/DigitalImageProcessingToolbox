@@ -22,11 +22,30 @@ def rotate(image, angle):
 
 
 def zoom(image, factor):
-    """Scale image by factor."""
+    """Zoom into center of image (crop and enlarge).
+    
+    Factor > 1: zoom in (see less but magnified)
+    Factor < 1: zoom out (see more but smaller)
+    """
     h, w = image.shape[:2]
-    new_h = max(1, int(h * factor))
-    new_w = max(1, int(w * factor))
-    return cv2.resize(image, (new_w, new_h), interpolation=cv2.INTER_LINEAR)
+    
+    # Calculate crop region (center portion)
+    crop_h = int(h / factor)
+    crop_w = int(w / factor)
+    
+    # Ensure minimum crop size
+    crop_h = max(1, crop_h)
+    crop_w = max(1, crop_w)
+    
+    # Calculate crop start position (center)
+    start_y = (h - crop_h) // 2
+    start_x = (w - crop_w) // 2
+    
+    # Crop the center region
+    cropped = image[start_y:start_y + crop_h, start_x:start_x + crop_w]
+    
+    # Resize back to original dimensions
+    return cv2.resize(cropped, (w, h), interpolation=cv2.INTER_LINEAR)
 
 
 def flip(image, mode):
