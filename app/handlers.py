@@ -107,16 +107,29 @@ class Handlers:
     
     def do_zoom(self):
         if not self._check(): return
-        self._save()
+        
         factor = self.zoom_spin.value()
+        h, w = self.current_image.shape[:2]
+        new_h, new_w = int(h * factor), int(w * factor)
+        
+        # Check if resulting image would be too large (prevents crash)
+        # Limit to ~100 megapixels which is about 4GB for color image
+        max_pixels = 100_000_000
+        if new_h * new_w > max_pixels:
+            QMessageBox.warning(self, "Zoom Error", 
+                f"Cannot zoom {factor}x - result would be {new_w}x{new_h} pixels.\n\n"
+                f"Please use a smaller zoom factor.")
+            return
+        
+        self._save()
         try:
             self.current_image = geometric.zoom(self.current_image, factor)
             self._update_viewers(keep_original=True)
-            self.status(f"Zoom {factor}x")
+            self.status(f"Zoom {factor}x ({new_w}x{new_h})")
         except Exception as e:
             self.history.pop()  # Remove saved state since zoom failed
-            QMessageBox.warning(self, "Zoom Error", f"Image too large to zoom. Try a smaller factor.\n\nError: {e}")
-            self.status("Zoom failed - image too large")
+            QMessageBox.warning(self, "Zoom Error", f"Zoom failed: {e}")
+            self.status("Zoom failed")
     
     def do_flip_h(self):
         if not self._check(): return
