@@ -47,10 +47,13 @@ class MainWindow(QMainWindow, Handlers):
         
         # Toolbar
         btn_open = ModernButton("Open")
+        btn_open.setToolTip("Open an image file (PNG, JPG, BMP)")
         btn_open.clicked.connect(self.open_image)
         btn_undo = ModernButton("Undo")
+        btn_undo.setToolTip("Undo last operation")
         btn_undo.clicked.connect(self.undo)
         btn_reset = ModernButton("Reset")
+        btn_reset.setToolTip("Reset to original image")
         btn_reset.clicked.connect(self.reset)
         header.addWidget(btn_open)
         header.addWidget(btn_undo)
@@ -116,11 +119,11 @@ class MainWindow(QMainWindow, Handlers):
         g = QGroupBox("Basic Operations")
         l = QVBoxLayout(g)
         
-        btn1 = ModernButton("Grayscale")
+        btn1 = ModernButton("Grayscale", "Convert image to grayscale (remove color)")
         btn1.clicked.connect(self.do_grayscale)
         l.addWidget(btn1)
         
-        btn2 = ModernButton("Image Info")
+        btn2 = ModernButton("Image Info", "Show image dimensions, channels, min/max values")
         btn2.clicked.connect(self.do_info)
         l.addWidget(btn2)
         
@@ -139,11 +142,11 @@ class MainWindow(QMainWindow, Handlers):
         g = QGroupBox("Histogram")
         l = QVBoxLayout(g)
         
-        btn1 = ModernButton("Show Histogram")
+        btn1 = ModernButton("Show Histogram", "Display intensity distribution graph")
         btn1.clicked.connect(self.do_histogram)
         l.addWidget(btn1)
         
-        btn2 = ModernButton("Equalize")
+        btn2 = ModernButton("Equalize", "Enhance contrast by redistributing intensities")
         btn2.clicked.connect(self.do_equalize)
         l.addWidget(btn2)
         
@@ -332,15 +335,16 @@ class MainWindow(QMainWindow, Handlers):
         g = QGroupBox("Spatial Filters")
         l = QVBoxLayout(g)
         
-        for name, func in [
-            ("Gaussian", self.do_gaussian),
-            ("Average", self.do_average),
-            ("Median", self.do_median),
-            ("Pyramidal", self.do_pyramidal),
-            ("Circular", self.do_circular),
-            ("Cone", self.do_cone),
+        for name, tooltip, func in [
+            ("Gaussian", "Blur using weighted average (smooth edges)", self.do_gaussian),
+            ("Average", "Simple blur using mean of neighbors", self.do_average),
+            ("Median", "Remove salt-and-pepper noise", self.do_median),
+            ("Sharpen", "Enhance edges using unsharp mask", self.do_sharpen),
+            ("Pyramidal", "5x5 pyramidal weighted blur", self.do_pyramidal),
+            ("Circular", "5x5 circular mask blur", self.do_circular),
+            ("Cone", "5x5 cone weighted blur", self.do_cone),
         ]:
-            btn = ModernButton(name)
+            btn = ModernButton(name, tooltip)
             btn.clicked.connect(func)
             l.addWidget(btn)
         
@@ -358,13 +362,13 @@ class MainWindow(QMainWindow, Handlers):
         g = QGroupBox("Morphological Operations")
         l = QVBoxLayout(g)
         
-        for name, func in [
-            ("Erosion", self.do_erode),
-            ("Dilation", self.do_dilate),
-            ("Min Filter", self.do_min),
-            ("Max Filter", self.do_max),
+        for name, tooltip, func in [
+            ("Erosion", "Shrink bright regions (uses min)", self.do_erode),
+            ("Dilation", "Expand bright regions (uses max)", self.do_dilate),
+            ("Min Filter", "Replace each pixel with minimum neighbor", self.do_min),
+            ("Max Filter", "Replace each pixel with maximum neighbor", self.do_max),
         ]:
-            btn = ModernButton(name)
+            btn = ModernButton(name, tooltip)
             btn.clicked.connect(func)
             l.addWidget(btn)
         

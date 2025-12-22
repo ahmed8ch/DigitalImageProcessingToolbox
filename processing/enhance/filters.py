@@ -59,3 +59,12 @@ def cone(image):
     ], dtype=np.float32)
     kernel = kernel / kernel.sum()
     return cv2.filter2D(image, -1, kernel)
+
+
+def sharpen(image):
+    """Sharpen using unsharp mask."""
+    # Gaussian blur
+    blurred = cv2.GaussianBlur(image, (5, 5), 1.0)
+    # Unsharp mask: original + (original - blurred) * amount
+    sharpened = cv2.addWeighted(image, 1.5, blurred, -0.5, 0)
+    return sharpened

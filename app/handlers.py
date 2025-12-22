@@ -223,6 +223,13 @@ class Handlers:
         self._update_viewers(keep_original=True)
         self.status("Median")
     
+    def do_sharpen(self):
+        if not self._check(): return
+        self._save()
+        self.current_image = filters.sharpen(self.current_image)
+        self._update_viewers(keep_original=True)
+        self.status("Sharpened")
+    
     # =========================================================================
     # MORPHOLOGY
     # =========================================================================

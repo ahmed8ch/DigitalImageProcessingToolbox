@@ -2,8 +2,6 @@
 
 An image processing application built with Python, PySide6, and OpenCV.
 
-**Author:** Ahmed Hesham Lotfy
-
 ## Features
 
 - **10 organized tabs** with 35+ image processing functions
