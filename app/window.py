@@ -179,7 +179,7 @@ class MainWindow(QMainWindow, Handlers):
         row1.addWidget(self.ty_spin)
         l1.addLayout(row1)
         
-        btn1 = ModernButton("Translate")
+        btn1 = ModernButton("Translate", "Shift image by X and Y pixels")
         btn1.clicked.connect(self.do_translate)
         l1.addWidget(btn1)
         layout.addWidget(g1)
@@ -197,7 +197,7 @@ class MainWindow(QMainWindow, Handlers):
         row2.addWidget(self.angle_spin)
         l2.addLayout(row2)
         
-        btn2 = ModernButton("Rotate")
+        btn2 = ModernButton("Rotate", "Rotate image by specified angle")
         btn2.clicked.connect(self.do_rotate)
         l2.addWidget(btn2)
         layout.addWidget(g2)
@@ -215,7 +215,7 @@ class MainWindow(QMainWindow, Handlers):
         row3.addWidget(self.zoom_spin)
         l3.addLayout(row3)
         
-        btn3 = ModernButton("Zoom")
+        btn3 = ModernButton("Zoom", "Scale image by factor (enlarge or shrink)")
         btn3.clicked.connect(self.do_zoom)
         l3.addWidget(btn3)
         layout.addWidget(g3)
@@ -224,15 +224,15 @@ class MainWindow(QMainWindow, Handlers):
         g4 = QGroupBox("Flip / Skew")
         l4 = QVBoxLayout(g4)
         
-        btn4 = ModernButton("Flip H")
+        btn4 = ModernButton("Flip H", "Mirror image horizontally (left-right)")
         btn4.clicked.connect(self.do_flip_h)
         l4.addWidget(btn4)
         
-        btn5 = ModernButton("Flip V")
+        btn5 = ModernButton("Flip V", "Mirror image vertically (up-down)")
         btn5.clicked.connect(self.do_flip_v)
         l4.addWidget(btn5)
         
-        btn6 = ModernButton("Skew")
+        btn6 = ModernButton("Skew", "Shear/slant the image")
         btn6.clicked.connect(self.do_skew)
         l4.addWidget(btn6)
         
@@ -251,11 +251,11 @@ class MainWindow(QMainWindow, Handlers):
         g1 = QGroupBox("Transforms")
         l1 = QVBoxLayout(g1)
         
-        btn1 = ModernButton("Negative")
+        btn1 = ModernButton("Negative", "Invert intensities (255 - pixel value)")
         btn1.clicked.connect(self.do_negative)
         l1.addWidget(btn1)
         
-        btn2 = ModernButton("Log")
+        btn2 = ModernButton("Log", "Logarithmic transform (expand dark regions)")
         btn2.clicked.connect(self.do_log)
         l1.addWidget(btn2)
         
@@ -275,7 +275,7 @@ class MainWindow(QMainWindow, Handlers):
         row.addWidget(self.gamma_spin)
         l2.addLayout(row)
         
-        btn3 = ModernButton("Apply Gamma")
+        btn3 = ModernButton("Apply Gamma", "Power-law transform (adjust brightness/contrast)")
         btn3.clicked.connect(self.do_gamma)
         l2.addWidget(btn3)
         l2.addStretch()
@@ -293,7 +293,7 @@ class MainWindow(QMainWindow, Handlers):
         row2.addWidget(self.bitplane_spin)
         l3.addLayout(row2)
         
-        btn4 = ModernButton("Slice")
+        btn4 = ModernButton("Slice", "Extract single bit plane (0=LSB, 7=MSB)")
         btn4.clicked.connect(self.do_bitplane)
         l3.addWidget(btn4)
         l3.addStretch()
@@ -316,7 +316,7 @@ class MainWindow(QMainWindow, Handlers):
         row3.addWidget(self.gray_high_spin)
         l4.addLayout(row3)
         
-        btn5 = ModernButton("Slice")
+        btn5 = ModernButton("Slice", "Highlight pixels within intensity range")
         btn5.clicked.connect(self.do_graylevel)
         l4.addWidget(btn5)
         l4.addStretch()
@@ -387,11 +387,11 @@ class MainWindow(QMainWindow, Handlers):
         g = QGroupBox("Edge Detection")
         l = QVBoxLayout(g)
         
-        btn1 = ModernButton("Laplacian")
+        btn1 = ModernButton("Laplacian", "2nd derivative edge detector (all directions)")
         btn1.clicked.connect(self.do_laplacian)
         l.addWidget(btn1)
         
-        btn2 = ModernButton("Sobel")
+        btn2 = ModernButton("Sobel", "1st derivative edge detector (gradient-based)")
         btn2.clicked.connect(self.do_sobel)
         l.addWidget(btn2)
         
@@ -421,11 +421,11 @@ class MainWindow(QMainWindow, Handlers):
         self.thresh_slider.valueChanged.connect(lambda v: self.thresh_label.setText(str(v)))
         l.addLayout(row)
         
-        btn1 = ModernButton("Threshold")
+        btn1 = ModernButton("Threshold", "Binary segmentation using threshold value")
         btn1.clicked.connect(self.do_threshold)
         l.addWidget(btn1)
         
-        btn2 = ModernButton("LoG Segment")
+        btn2 = ModernButton("LoG Segment", "Laplacian of Gaussian segmentation")
         btn2.clicked.connect(self.do_log_segment)
         l.addWidget(btn2)
         
@@ -444,7 +444,7 @@ class MainWindow(QMainWindow, Handlers):
         g = QGroupBox("Frequency Domain")
         l = QVBoxLayout(g)
         
-        btn1 = ModernButton("DFT Spectrum")
+        btn1 = ModernButton("DFT Spectrum", "Show frequency domain magnitude spectrum")
         btn1.clicked.connect(self.do_dft)
         l.addWidget(btn1)
         
@@ -456,11 +456,11 @@ class MainWindow(QMainWindow, Handlers):
         row.addWidget(self.cutoff_spin)
         l.addLayout(row)
         
-        btn2 = ModernButton("Low-pass")
+        btn2 = ModernButton("Low-pass", "Remove high frequencies (blur/smooth)")
         btn2.clicked.connect(self.do_lowpass)
         l.addWidget(btn2)
         
-        btn3 = ModernButton("High-pass")
+        btn3 = ModernButton("High-pass", "Remove low frequencies (sharpen/edges)")
         btn3.clicked.connect(self.do_highpass)
         l.addWidget(btn3)
         
@@ -491,11 +491,11 @@ class MainWindow(QMainWindow, Handlers):
         self.quality_slider.valueChanged.connect(lambda v: self.quality_label.setText(f"{v}%"))
         l1.addLayout(row)
         
-        btn1 = ModernButton("DCT Compress")
+        btn1 = ModernButton("DCT Compress", "Discrete Cosine Transform compression")
         btn1.clicked.connect(self.do_dct)
         l1.addWidget(btn1)
         
-        btn2 = ModernButton("Huffman Stats")
+        btn2 = ModernButton("Huffman Stats", "Calculate Huffman encoding statistics")
         btn2.clicked.connect(self.do_huffman)
         l1.addWidget(btn2)
         
