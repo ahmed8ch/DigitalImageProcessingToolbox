@@ -16,7 +16,7 @@ An image processing application built with Python, PySide6, and OpenCV.
 | ---------- | ------------------------------------------------------------- |
 | Basic      | Grayscale, Image Info                                         |
 | Histogram  | Show Histogram, Equalize                                      |
-| Transform  | Translate, Rotate, Zoom, Flip H/V, Skew                       |
+| Transform  | Translate, Rotate, Zoom (center crop), Flip H/V, Skew         |
 | Intensity  | Negative, Log, Gamma, Bit-plane, Gray Level Slice             |
 | Filters    | Gaussian, Average, Median, Sharpen, Pyramidal, Circular, Cone |
 | Morphology | Erosion (Min), Dilation (Max)                                 |
